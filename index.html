@@ -1,0 +1,1137 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOIR Café</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --main: #ffb45c;
+    --background: #090909;
+    --card: #151515;
+    --header: rgba(10,10,10,.9);
+    --text: white;
+    --muted: #aaa;
+    --border: #292929;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    transition: .5s;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    height: 75px;
+    padding: 0 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: var(--header);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--main);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--main);
+}
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-btn,
+.cart {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.theme-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.cart {
+    background: var(--main);
+    color: #111;
+}
+
+.theme-btn:hover,
+.cart:hover {
+    transform: scale(1.05);
+}
+
+.hero {
+    min-height: 600px;
+    padding: 110px 10%;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at 70% 40%,
+            color-mix(in srgb, var(--main) 25%, transparent),
+            transparent 35%
+        );
+}
+
+.hero h1 {
+    font-size: clamp(50px, 8vw, 90px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--main);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 2;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 30px;
+
+    border-radius: 30px;
+    border: none;
+
+    background: var(--main);
+    color: #111;
+
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--main) 25%, transparent);
+}
+
+.section {
+    padding: 100px 8%;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.title small {
+    color: var(--main);
+}
+
+.title h2 {
+    font-size: 42px;
+    margin-top: 10px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.category {
+    padding: 12px 25px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category:hover,
+.category.active {
+    background: var(--main);
+    color: #111;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.product {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    border-color: var(--main);
+}
+
+.product-image {
+    height: 150px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 80px;
+
+    background: color-mix(
+        in srgb,
+        var(--main) 12%,
+        var(--card)
+    );
+
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.product h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.product p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: var(--main);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.product button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--main);
+    color: #111;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.about {
+    text-align: center;
+    background: color-mix(
+        in srgb,
+        var(--main) 5%,
+        var(--background)
+    );
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 2.2;
+    font-size: 18px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.contact-item {
+    padding: 18px 25px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.contact-item:hover {
+    border-color: var(--main);
+    transform: translateY(-5px);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    border-top: 1px solid var(--border);
+}
+
+
+/* پنجره‌ها */
+
+.modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,.8);
+
+    z-index: 500;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 500px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 25px;
+
+    padding: 30px;
+}
+
+.close {
+    float: left;
+    font-size: 25px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.option {
+    margin-top: 20px;
+}
+
+.option label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+}
+
+.option select,
+.option input {
+    width: 100%;
+    padding: 13px;
+
+    border-radius: 10px;
+    border: 1px solid var(--border);
+
+    background: var(--background);
+    color: var(--text);
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    font-size: 20px;
+}
+
+.success {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.success-icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+
+/* موبایل */
+
+@media(max-width:700px) {
+
+    header {
+        padding: 0 15px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        padding: 100px 25px;
+    }
+
+    .hero h1 {
+        font-size: 50px;
+    }
+
+    .section {
+        padding: 70px 20px;
+    }
+
+}
+
+
+/* تم آبی */
+
+body.blue {
+    --main: #4da6ff;
+    --background: #06101c;
+    --card: #0d1b2a;
+    --header: rgba(6,16,28,.92);
+    --text: #eef7ff;
+    --muted: #9db3c8;
+    --border: #1d344b;
+}
+
+
+/* تم بنفش */
+
+body.purple {
+    --main: #c77dff;
+    --background: #100719;
+    --card: #1b0d2b;
+    --header: rgba(16,7,25,.92);
+    --text: #fbf2ff;
+    --muted: #bda9c9;
+    --border: #38204d;
+}
+
+
+/* تم سبز */
+
+body.green {
+    --main: #4ade80;
+    --background: #06130c;
+    --card: #0c2115;
+    --header: rgba(6,19,12,.92);
+    --text: #effff4;
+    --muted: #9fc0aa;
+    --border: #1c4028;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        NOIR <span>☕</span>
+    </div>
+
+    <nav>
+        <a href="#home">خانه</a>
+        <a href="#menu">منو</a>
+        <a href="#about">درباره ما</a>
+        <a href="#contact">تماس</a>
+    </nav>
+
+    <div class="header-buttons">
+
+        <button class="theme-btn" onclick="changeTheme()">
+            🎨 تم
+        </button>
+
+        <button class="cart" onclick="openCart()">
+            🛒 سبد
+            <span id="cartCount">0</span>
+        </button>
+
+    </div>
+
+</header>
+
+
+<section class="hero" id="home">
+
+    <div>
+
+        <p>
+            ☕ خوش آمدید به NOIR Café
+        </p>
+
+        <h1>
+            طعم خاص،
+            <br>
+            <span>لحظه خاص</span>
+        </h1>
+
+        <p>
+            دسرها و نوشیدنی‌های ویژه NOIR Café
+            را انتخاب کنید و سفارش خود را ثبت کنید.
+        </p>
+
+        <a href="#menu" class="btn">
+            مشاهده منو
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="section" id="menu">
+
+    <div class="title">
+
+        <small>OUR MENU</small>
+
+        <h2>
+            منوی کافه
+        </h2>
+
+    </div>
+
+
+    <div class="categories">
+
+        <div class="category active"
+             onclick="filterProducts('all', this)">
+            همه
+        </div>
+
+        <div class="category"
+             onclick="filterProducts('cake', this)">
+            🍰 چیزکیک
+        </div>
+
+        <div class="category"
+             onclick="filterProducts('drink', this)">
+            ☕ نوشیدنی
+        </div>
+
+        <div class="category"
+             onclick="filterProducts('dessert', this)">
+            🍫 دسر
+        </div>
+
+    </div>
+
+
+    <div class="products">
+
+
+        <div class="product cake">
+
+            <div class="product-image">
+                🍫
+            </div>
+
+            <h3>
+                چیزکیک شکلاتی
+            </h3>
+
+            <p>
+                چیزکیک شکلاتی مخصوص NOIR
+            </p>
+
+            <div class="price">
+                ۱۵۰,۰۰۰ تومان
+            </div>
+
+            <button onclick="addToCart('چیزکیک شکلاتی',150000)">
+                افزودن به سبد
+            </button>
+
+        </div>
+
+
+        <div class="product cake">
+
+            <div class="product-image">
+                🍰
+            </div>
+
+            <h3>
+                چیزکیک خامه‌ای
+            </h3>
+
+            <p>
+                چیزکیک خامه‌ای تازه و خوشمزه
+            </p>
+
+            <div class="price">
+                ۱۴۰,۰۰۰ تومان
+            </div>
+
+            <button onclick="addToCart('چیزکیک خامه‌ای',140000)">
+                افزودن به سبد
+            </button>
+
+        </div>
+
+
+        <div class="product drink">
+
+            <div class="product-image">
+                ☕
+            </div>
+
+            <h3>
+                لاته
+            </h3>
+
+            <p>
+                قهوه لاته با شیر تازه
+            </p>
+
+            <div class="price">
+                ۱۱۰,۰۰۰ تومان
+            </div>
+
+            <button onclick="addToCart('لاته',110000)">
+                افزودن به سبد
+            </button>
+
+        </div>
+
+
+        <div class="product drink">
+
+            <div class="product-image">
+                🥤
+            </div>
+
+            <h3>
+                موکا
+            </h3>
+
+            <p>
+                ترکیب قهوه و شکلات
+            </p>
+
+            <div class="price">
+                ۱۲۵,۰۰۰ تومان
+            </div>
+
+            <button onclick="addToCart('موکا',125000)">
+                افزودن به سبد
+            </button>
+
+        </div>
+
+
+        <div class="product dessert">
+
+            <div class="product-image">
+                🍫
+            </div>
+
+            <h3>
+                براونی شکلاتی
+            </h3>
+
+            <p>
+                براونی تازه با شکلات تلخ
+            </p>
+
+            <div class="price">
+                ۱۳۰,۰۰۰ تومان
+            </div>
+
+            <button onclick="addToCart('براونی شکلاتی',130000)">
+                افزودن به سبد
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<section class="section about" id="about">
+
+    <div class="title">
+
+        <small>ABOUT US</small>
+
+        <h2>
+            درباره NOIR
+        </h2>
+
+    </div>
+
+    <p>
+        یک کافه مدرن برای کسانی که به دنبال
+        طعم‌های خاص و تجربه‌ای متفاوت هستند.
+    </p>
+
+</section>
+
+
+<section class="section contact" id="contact">
+
+    <div class="title">
+
+        <small>CONTACT</small>
+
+        <h2>
+            با ما در ارتباط باشید
+        </h2>
+
+    </div>
+
+    <div class="contact-info">
+
+        <div class="contact-item">
+            📍 تهران، خیابان ولیعصر
+        </div>
+
+        <div class="contact-item">
+            📞 021-12345678
+        </div>
+
+        <div class="contact-item">
+            ✉️ info@noircafe.ir
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    © 2026 NOIR Café
+    <br>
+    طراحی شده به عنوان نمونه‌کار
+
+</footer>
+
+
+<!-- سبد خرید -->
+
+<div class="modal" id="cartModal">
+
+    <div class="modal-box">
+
+        <span class="close" onclick="closeCart()">×</span>
+
+        <h2>
+            🛒 سبد خرید
+        </h2>
+
+        <div id="cartItems"></div>
+
+        <div class="option">
+
+            <label>
+                🚚 زمان ارسال
+            </label>
+
+            <select id="delivery">
+
+                <option>۳۰ دقیقه آینده</option>
+                <option>۱ ساعت آینده</option>
+                <option>۲ ساعت آینده</option>
+                <option>فردا</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="option">
+
+            <label>
+                🎟️ کد تخفیف
+            </label>
+
+            <input
+                id="discount"
+                placeholder="مثلاً NOIR10"
+            >
+
+        </div>
+
+
+        <div class="total">
+
+            <span>
+                مجموع:
+            </span>
+
+            <strong id="total">
+                ۰ تومان
+            </strong>
+
+        </div>
+
+
+        <button
+            class="btn"
+            onclick="checkout()"
+            style="width:100%"
+        >
+            💳 ادامه و پرداخت
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- پرداخت نمایشی -->
+
+<div class="modal" id="paymentModal">
+
+    <div class="modal-box">
+
+        <span class="close" onclick="closePayment()">×</span>
+
+        <h2>
+            💳 پرداخت
+        </h2>
+
+        <p style="color:var(--muted);line-height:2">
+            این بخش فقط نمایشی است و پرداخت واقعی انجام نمی‌شود.
+        </p>
+
+        <div class="option">
+
+            <label>
+                شماره کارت
+            </label>
+
+            <input placeholder="0000 0000 0000 0000">
+
+        </div>
+
+        <div class="option">
+
+            <label>
+                نام صاحب کارت
+            </label>
+
+            <input placeholder="نام و نام خانوادگی">
+
+        </div>
+
+        <button
+            class="btn"
+            onclick="finishOrder()"
+            style="width:100%"
+        >
+            تکمیل خرید
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- موفقیت -->
+
+<div class="modal" id="successModal">
+
+    <div class="modal-box success">
+
+        <div class="success-icon">
+            ✅
+        </div>
+
+        <h2>
+            سفارش ثبت شد!
+        </h2>
+
+        <p style="color:var(--muted);line-height:2;margin-top:15px">
+            این یک نمونه‌کار آزمایشی است.
+            هیچ پرداخت واقعی انجام نشده است.
+        </p>
+
+        <button
+            class="btn"
+            onclick="location.reload()"
+        >
+            بازگشت به فروشگاه
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let cart = [];
+
+let themeNumber = 0;
+
+
+/* تغییر تم */
+
+function changeTheme() {
+
+    themeNumber++;
+
+    if (themeNumber > 3) {
+        themeNumber = 0;
+    }
+
+    document.body.classList.remove(
+        "blue",
+        "purple",
+        "green"
+    );
+
+    if (themeNumber === 1) {
+        document.body.classList.add("blue");
+    }
+
+    else if (themeNumber === 2) {
+        document.body.classList.add("purple");
+    }
+
+    else if (themeNumber === 3) {
+        document.body.classList.add("green");
+    }
+
+}
+
+
+/* سبد خرید */
+
+function addToCart(name, price) {
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    updateCart();
+
+    alert("محصول به سبد خرید اضافه شد ✅");
+
+}
+
+
+function updateCart() {
+
+    document.getElementById("cartCount").innerText =
+        cart.length;
+
+}
+
+
+function openCart() {
+
+    document.getElementById("cartModal").style.display =
+        "flex";
+
+    showCart();
+
+}
+
+
+function closeCart() {
+
+    document.getElementById("cartModal").style.display =
+        "none";
+
+}
+
+
+function showCart() {
+
+    let container =
+        document.getElementById("cartItems");
+
+    container.innerHTML = "";
+
+    let total = 0;
+
+
+    if (cart.length === 0) {
+
+        container.innerHTML =
+            "<p style='color:#aaa'>سبد خرید خالی است.</p>";
+
+    }
+
+
+    cart.forEach(function(item) {
+
+        total += item.price;
+
+        container.innerHTML += `
+
+            <div class="cart-item">
+
+                <span>
+                    ${item.name}
+                </span>
+
+                <strong>
+                    ${item.price.toLocaleString()}
+                    تومان
+                </strong>
+
+            </div>
+
+        `;
+
+    });
+
+
+    document.getElementById("total").innerText =
+        total.toLocaleString() + " تومان";
+
+}
+
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("سبد خرید خالی است!");
+
+        return;
+
+    }
+
+    closeCart();
+
+    document.getElementById("paymentModal").style.display =
+        "flex";
+
+}
+
+
+function closePayment() {
+
+    document.getElementById("paymentModal").style.display =
+        "none";
+
+}
+
+
+function finishOrder() {
+
+    closePayment();
+
+    document.getElementById("successModal").style.display =
+        "flex";
+
+}
+
+
+function filterProducts(category, element) {
+
+    let products =
+        document.querySelectorAll(".product");
+
+    let buttons =
+        document.querySelectorAll(".category");
+
+
+    buttons.forEach(function(button) {
+
+        button.classList.remove("active");
+
+    });
+
+
+    element.classList.add("active");
+
+
+    products.forEach(function(product) {
+
+        if (
+            category === "all" ||
+            product.classList.contains(category)
+        ) {
+
+            product.style.display = "block";
+
+        }
+
+        else {
+
+            product.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>
+```
